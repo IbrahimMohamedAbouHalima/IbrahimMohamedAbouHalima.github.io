@@ -86,4 +86,18 @@ export const projects: Project[] = [
     stack: "Shopify, Liquid",
     image: "/images/Hamoo.webp",
   },
+  {
+    // Served from this same site: public/emberfall holds a built copy of
+    // the game. Its address is this site's own, so the link says what it does.
+    title: "Emberfall",
+    url: "https://ibrahimmohamedabouhalima.github.io/emberfall/",
+    domain: "Play Emberfall",
+    body: "An original 3D strategy game that runs in the browser — explore, found cities and lead your people through six ages.",
+    tags: ["Three.js", "WebGPU", "Browser game"],
+    product:
+      "Emberfall is a turn-based strategy game on a 3D hex map, for desktop and phones. Players start with one settler, then research, trade, build and fight against computer-run realms. There is nothing to install and no account, and games are saved in the browser.",
+    built: "Directed the design, the features and the testing, with Claude as the AI developer: game rules, computer rivals, generated worlds, 3D graphics, interface and sound.",
+    stack: "JavaScript, Three.js, WebGPU, WebGL 2, Web Audio, Blender",
+    image: "/images/Emberfall.webp",
+  },
 ];

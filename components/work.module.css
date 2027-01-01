@@ -415,7 +415,7 @@
   }
 
   /* The counter reports progress through a horizontal track that no longer
-     exists here. Each card already carries its own 01-06 kicker, so nothing
+     exists here. Each card already carries its own 01-07 kicker, so nothing
      is lost by dropping it. */
   .counter {
     display: none;
@@ -431,7 +431,7 @@
    the stagger comes from where the card actually is on screen rather than a
    fixed delay: they arrive as you reach them, however fast you scroll. Same
    self-referencing pattern as the dividers' `--rule`, and safe for the same
-   reason — no timeline-scope widens the name, so six declarations cannot
+   reason — no timeline-scope widens the name, so seven declarations cannot
    collide.
 
    Two animations per card rather than one, keeping the split used elsewhere:
