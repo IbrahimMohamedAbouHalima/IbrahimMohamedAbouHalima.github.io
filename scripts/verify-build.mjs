@@ -97,7 +97,7 @@ const CHECKS = [
   // project screenshot too, not just the portrait.
   ['every referenced image ships', () => {
     const srcs = [...read('index.html').matchAll(/src="(\/images\/[^"]+)"/g)].map((m) => m[1]);
-    return srcs.length >= 7 && srcs.every((s) => existsSync(join(OUT, s.slice(1))));
+    return srcs.length >= 8 && srcs.every((s) => existsSync(join(OUT, s.slice(1))));
   }],
   ['scroll-driven hero motion and its designed fallback both ship', () => {
     const html = read('index.html');
@@ -128,7 +128,7 @@ const CHECKS = [
   }],
   ['every project renders into the static HTML', () => {
     const html = read('index.html');
-    return ['Masarra', 'Givitude', 'Mubaader', 'Mubaader Realtor', 'Theqa Invest', 'Hamoo']
+    return ['Masarra', 'Givitude', 'Mubaader', 'Mubaader Realtor', 'Theqa Invest', 'Hamoo', 'Emberfall']
       .every((t) => html.includes(t));
   }],
   ['case studies are in the markup, not injected by JS', () =>
@@ -141,10 +141,10 @@ const CHECKS = [
     // a short column would silently stop counting partway through the track.
     const at = html.indexOf('counterList');
     if (at < 0) return false;
-    // Six two-digit spans are ~120 chars; 400 is slack without reaching the
+    // Seven two-digit spans are ~140 chars; 400 is slack without reaching the
     // card kickers further down, which use the same numbers in <p> tags.
     const nums = [...html.slice(at, at + 400).matchAll(/<span>(\d\d)<\/span>/g)].map((m) => m[1]);
-    return nums.join(',') === '01,02,03,04,05,06' && html.includes('/ 06');
+    return nums.join(',') === '01,02,03,04,05,06,07' && html.includes('/ 07');
   }],
   ['nav anchor targets exist', () => {
     const html = read('index.html');
@@ -212,20 +212,20 @@ const CHECKS = [
     const html = read('index.html');
     const imgs = [...html.matchAll(/<img[^>]+>/g)].map((m) => m[0]);
     const lazy = imgs.filter((t) => t.includes('loading="lazy"'));
-    // the portrait is above the fold and must stay eager; the six screenshots
+    // the portrait is above the fold and must stay eager; the seven screenshots
     // below it should not compete with it for the first paint
-    return imgs.length === 7 && lazy.length === 6
+    return imgs.length === 8 && lazy.length === 7
       && !imgs.find((t) => t.includes('hero-portrait'))?.includes('loading="lazy"');
   }],
   ['every screenshot links to its own live site', () => {
-    // Six anchors, each wrapping one image, each pointing at that project's
+    // Seven anchors, each wrapping one image, each pointing at that project's
     // url — not all at the same one, which is the easy way for this to rot
     // when a project is added by copy-paste.
     const html = read('index.html');
     const pairs = [...html.matchAll(/<a class="[^"]*imageLink[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
-    if (pairs.length !== 6) return false;
+    if (pairs.length !== 7) return false;
     const hrefs = pairs.map((m) => m[1]);
-    if (new Set(hrefs).size !== 6) return false;
+    if (new Set(hrefs).size !== 7) return false;
     // and it must stay out of the tab order — the labelled text link in
     // .actions already offers the same destination
     return pairs.every(([tag]) => tag.includes('tabindex="-1"') && tag.includes('aria-hidden="true"'))
@@ -308,6 +308,15 @@ const CHECKS = [
       console.log('      Fix: node scripts/make-resume-pdf.mjs');
     }
     return stamped === actual;
+  }],
+  ['the Emberfall game ships with everything its page asks for', () => {
+    // public/emberfall is a built copy made by a script in the game's own
+    // project. A partial copy would still deploy and only fail for visitors.
+    const html = read('emberfall/index.html');
+    const refs = [...html.matchAll(/(?:src|href)="((?!https?:|data:|#|\/)[^"]+)"/g)].map((m) => m[1]);
+    const offline = [...read('emberfall/sw.js').matchAll(/"([^"]+\.[a-z0-9]+)"/g)].map((m) => m[1]);
+    return refs.length > 4 && offline.length > 50
+      && [...refs, ...offline].every((p) => resolves(join('emberfall', p)));
   }],
   ['resume route is exported', () => existsSync(join(OUT, 'resume/index.html'))],
 ];

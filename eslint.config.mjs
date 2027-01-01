@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The built copy of the Emberfall game, not source of this site.
+    "public/emberfall/**",
   ]),
 ]);
 
