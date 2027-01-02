@@ -84,6 +84,10 @@ window.__efLoad={set:set,fail:fail,stop:function(){done=true;}};})();</script>
   <div id="panel"></div>
   <div class="side">
     <div class="mm-frame"><canvas id="minimap" aria-label="Minimap"></canvas></div>
+    <div id="bulk" class="row" hidden>
+      <button id="all-fort" title="Every waiting soldier digs in">Fortify all</button>
+      <button id="all-skip" title="Every waiting unit skips this turn">Skip all</button>
+    </div>
     <div class="row">
       <button id="rot-l" class="rb-round" aria-label="Turn the view left" title="Turn the view left"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button id="rot-r" class="rb-round" aria-label="Turn the view right" title="Turn the view right"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

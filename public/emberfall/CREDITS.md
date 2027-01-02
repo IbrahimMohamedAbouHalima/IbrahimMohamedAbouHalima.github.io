@@ -143,5 +143,8 @@ collection as a whole is offered under CC BY-NC 3.0, which is for non-commercial
 - Painted scenes, symbols, frames and icons: made for Emberfall. Scenes and symbols are our own Blender scenes painted over in code (tools/art), built from the game's own models, MakeHuman figures (MPFB, CC0) and CC0 skies and props from Poly Haven (polyhaven.com): skies Kloppenheim 06, The Sky Is On Fire, Belfast Sunset, Evening Road 01, Industrial Sunset and Qwantani Dusk 2; props such as Marble Bust 01, Ship Pinnace, Horse Head, Bull Head, Lion Head, Gothic Statue, Treasure Chest, Cannon 01 and the tools and instruments on the discovery cards.
 - Type: Vollkorn by Friedrich Althausen and Cinzel by Natanael Gama, both under the SIL Open Font License 1.1 (licences in assets/ui/fonts).
 
+## Spearmen and archers
+- assets/units/spearmen.glb, archers.glb, their masks, portraits and faces, and the swordsmen's portrait and face: bodies and faces made with MPFB (MakeHuman, CC0). Skin picture "middleage_caucasian_male" and eyebrows "eyebrow006" and "eyebrow010" from the MakeHuman system assets (CC0): https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html. Clothing, armour, weapons, hair, all other textures and all animations are made for Emberfall by tools/blender/soldier*.py, written with AI assistance.
+
 ## Diplomacy
 - Leader portraits (assets/leaders): made for Emberfall, five invented people. Our own Blender scenes painted over in code (tools/diplomacy/leaders), on the MakeHuman base figure (MPFB, CC0). No other outside material.
