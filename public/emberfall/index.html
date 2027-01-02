@@ -61,6 +61,7 @@ window.__efLoad={set:set,fail:fail,stop:function(){done=true;}};})();</script>
 <div id="hud" hidden>
   <div id="res-pop" class="res-pop" role="dialog" aria-label="Your resources" hidden></div>
   <div class="top">
+   <div class="top-in">
     <span id="r-realm"></span>
     <span class="sep"></span>
     <span class="chip" id="r-gold" title="Gold, and gold per turn"></span>
@@ -77,6 +78,7 @@ window.__efLoad={set:set,fail:fail,stop:function(){done=true;}};})();</script>
     <span id="r-era"></span>
     <span id="r-turn"></span>
     <button id="fs-btn" class="chip" aria-label="Full screen" title="Full screen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+   </div>
     <button id="menu-btn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
   <div id="panel"></div>
@@ -93,7 +95,8 @@ window.__efLoad={set:set,fail:fail,stop:function(){done=true;}};})();</script>
   <div id="path-label" hidden></div>
   <div id="tip" hidden></div>
 </div>
-<div id="modal" hidden><div class="m-card"><span class="crest"></span><button id="modal-close" aria-label="Close">×</button><div id="modal-body"></div></div></div>
+<div id="say" class="sr-only" aria-live="polite"></div>
+<div id="modal" hidden><div class="m-card" role="dialog" aria-modal="true" tabindex="-1"><span class="crest"></span><button id="modal-close" aria-label="Close">×</button><div id="modal-body"></div></div></div>
 <script type="module" src="js/main.js"></script>
 <script>{const h=document.getElementById('hud');const o=new MutationObserver(()=>{if(!h.hidden&&navigator.serviceWorker){o.disconnect();setTimeout(()=>navigator.serviceWorker.ready.then((r)=>r.active.postMessage('keep-all')),8000)}});o.observe(h,{attributes:true})}</script>
 </body>
